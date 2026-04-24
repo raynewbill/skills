@@ -2,12 +2,42 @@ export type SubscriptionTier = 'free' | 'premium' | 'lifetime'
 export type SessionStatus = 'active' | 'completed' | 'abandoned'
 export type MessageRole = 'user' | 'assistant'
 
+// Young's 5 Schema Domains
+export type SchemaDomain =
+  | 'Disconnection & Rejection'
+  | 'Impaired Autonomy & Performance'
+  | 'Impaired Limits'
+  | 'Other-Directedness'
+  | 'Overvigilance & Inhibition'
+
+// Young's 18 Early Maladaptive Schemas (Young, Klosko & Weishaar, 2003)
 export type BeliefCategory =
-  | 'Unlovability'
-  | 'Helplessness'
-  | 'Worthlessness'
+  // Domain 1: Disconnection & Rejection
   | 'Abandonment'
-  | 'Danger'
+  | 'Mistrust/Abuse'
+  | 'Emotional Deprivation'
+  | 'Defectiveness/Shame'
+  | 'Social Isolation'
+  // Domain 2: Impaired Autonomy & Performance
+  | 'Dependence/Incompetence'
+  | 'Vulnerability to Harm'
+  | 'Enmeshment'
+  | 'Failure'
+  // Domain 3: Impaired Limits
+  | 'Entitlement/Grandiosity'
+  | 'Insufficient Self-Control'
+  // Domain 4: Other-Directedness
+  | 'Subjugation'
+  | 'Self-Sacrifice'
+  | 'Approval-Seeking'
+  // Domain 5: Overvigilance & Inhibition
+  | 'Negativity/Pessimism'
+  | 'Emotional Inhibition'
+  | 'Unrelenting Standards'
+  | 'Punitiveness'
+
+// One answer per screener item: schema key → rating 1–4
+export type ScreenerAnswers = Record<string, number>
 
 export interface User {
   id: string
@@ -28,10 +58,12 @@ export interface Session {
   user_id: string
   status: SessionStatus
   initial_feeling: string
+  screener_answers: ScreenerAnswers | null
   automatic_thought: string | null
   intermediate_belief: string | null
   core_belief_category: BeliefCategory | null
   core_belief_statement: string | null
+  schema_domain: SchemaDomain | null
   belief_confidence: number | null
   reveal_triggered: boolean
   turn_count: number
@@ -60,6 +92,8 @@ export interface BeliefPattern {
 
 export interface CoreBeliefRevealData {
   belief_category: BeliefCategory
+  schema_domain: SchemaDomain
   belief_statement: string
+  origin_note: string
   confidence: number
 }

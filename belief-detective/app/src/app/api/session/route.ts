@@ -7,7 +7,7 @@ export async function POST(req: NextRequest) {
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  const { initial_feeling } = await req.json()
+  const { initial_feeling, screener_answers } = await req.json()
   if (!initial_feeling?.trim()) {
     return NextResponse.json({ error: 'initial_feeling is required' }, { status: 400 })
   }
@@ -38,6 +38,7 @@ export async function POST(req: NextRequest) {
     .insert({
       user_id: dbUser.id,
       initial_feeling: initial_feeling.trim(),
+      screener_answers: screener_answers ?? null,
       status: 'active',
     })
     .select()

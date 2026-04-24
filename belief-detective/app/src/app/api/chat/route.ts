@@ -116,6 +116,7 @@ export async function POST(req: NextRequest) {
             .from('sessions')
             .update({
               core_belief_category: revealData.belief_category,
+              schema_domain: revealData.schema_domain,
               core_belief_statement: revealData.belief_statement,
               belief_confidence: revealData.confidence,
               reveal_triggered: true,
